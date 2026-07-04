@@ -1,0 +1,36 @@
+-- Jalankan melalui Executor Roblox Anda
+-- Script ini HANYA mengubah tampilan di layar Anda (Visual/Client-Side)
+
+local Workspace = game:GetService("Workspace")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- UBAH ANGKA INI: Semakin besar angkanya, semakin raksasa visual tanaman Anda
+local SKALA_UKURAN = 5.0 
+
+-- Fungsi untuk mendeteksi plot milik Anda
+local function dapatkanPlotSaya()
+    -- Menyesuaikan dengan struktur folder plot GAG 2
+    for _, plot in pairs(Workspace:WaitForChild("Plots"):GetChildren()) do
+        if plot:FindFirstChild("Owner") and plot.Owner.Value == LocalPlayer.Name then
+            return plot
+        end
+    end
+    return nil
+end
+
+local myPlot = dapatkanPlotSaya()
+
+if myPlot and myPlot:FindFirstChild("Plants") then
+    for _, plant in pairs(myPlot.Plants:GetChildren()) do
+        -- Mencari model visual utama dari tanaman
+        local model = plant:FindFirstChild("Model") or plant
+        if model:IsA("Model") then
+            -- Mengubah ukuran scale secara visual menggunakan metode standard Roblox
+            model:ScaleTo(SKALA_UKURAN)
+        end
+    end
+    print("Berhasil mengubah ukuran visual tanaman di plot Anda!")
+else
+    warn("Plot Anda atau folder tanaman tidak ditemukan. Pastikan Anda sudah memiliki plot.")
+end
